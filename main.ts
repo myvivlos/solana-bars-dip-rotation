@@ -1,3 +1,7 @@
+/* Two-tier dip rotation strategy (pure bigint, deterministic):
+ * - Tier 1: broad capitulation flush (deep basket & symbol drawdowns, full size, rotation).
+ * - Tier 2: low-volatility pullback probe (shallow dips under low realized MAD, small size).
+ */
 import {
   BPS,
   runBars,
@@ -141,6 +145,8 @@ await runBars({
     }
     pendingBuyTier.clear();
     pendingSellIsStop.clear();
+
+    if (state.hello.symbols.length === 0) return [];
 
     // 2. Update close history and equal-weight basket returns; track fresh bars.
     const fresh = new Set<string>();
